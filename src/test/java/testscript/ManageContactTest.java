@@ -32,8 +32,6 @@ public void validateUserIsAbleToManageContactTestPage() throws IOException {
 	managecontact.DeliveryTime(newDeliveryTime);
 	String newDeliveryCharge = Excel_Utility.getIntegerData(1,4,"ManageContact");
 	managecontact.DeliveryChargeLimit(newDeliveryCharge);
-	JavascriptExecutor js = (JavascriptExecutor)driver;
-	js.executeScript("window.scrollBy(0,document.body.scrollHeight)","");
 	managecontact.Update();
 	Boolean alertdisplayed = managecontact.isAlertDisplayed();
 	Assert.assertTrue(alertdisplayed);
